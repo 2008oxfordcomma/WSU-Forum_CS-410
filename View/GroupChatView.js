@@ -13,6 +13,7 @@ export default class GroupChatView extends HomeViewInterface {
         this.renderProfileSection(model.getProfileOptions());
         this.renderTrendingGroups(model.getTrendingGroups());
         this.renderMyGroups(model.getMyGroups());
+        this.renderPosts(model.getPosts()); //Needs to be modified to only show posts from whatever group was selected
     }
 
     renderProfileSection(profileOptions) {
@@ -107,6 +108,68 @@ export default class GroupChatView extends HomeViewInterface {
         }
         // Place finished list into panel
         panel.appendChild(list);
+    }
+
+        //@ Ethan All the feed
+    renderPosts(posts) {
+        const feedPanel = document.getElementById("postFeed");
+        feedPanel.replaceChildren();
+
+        for(let i = 0; i < posts.length; i++){
+            this.postItem(posts[i]);
+        }
+    }
+
+    //@ Ethan Each item at the feed
+    postItem(post) {
+
+        const feedPanel = document.getElementById("postFeed");
+
+        const messageContainer = document.createElement("div");
+        messageContainer.className = "post";
+
+        const userWhoMessaged = document.createElement("p");
+        userWhoMessaged.className = "post-user";
+        const posterName = document.createElement("span");
+        posterName.className = "post-user-name";
+        posterName.textContent = post.fname + " " + post.lname;
+        userWhoMessaged.appendChild(posterName);
+        if (post.major) {
+            const majorLabel = document.createElement("span");
+            majorLabel.className = "major-label";
+            majorLabel.textContent = post.major;
+            userWhoMessaged.append(majorLabel);
+        }
+        const messageFromUser = document.createElement("p");
+        messageFromUser.className = "post-message";
+        messageFromUser.textContent = post.message;
+        const timeOfMessage = document.createElement("p");
+        timeOfMessage.className = "post-time";
+        const sentAt = new Date(post.send_time.replace(' ', 'T') + 'Z');
+        timeOfMessage.textContent = sentAt.toLocaleString('en-US', {
+            timeZone: 'America/Chicago', month: 'short', day: 'numeric', year: 'numeric',
+            hour: 'numeric', minute: '2-digit',
+        });
+        
+        messageContainer.appendChild(userWhoMessaged);
+        messageContainer.appendChild(messageFromUser);
+        if (post.filename) {
+            const url = new URL('../Model/Database/attachment.php', import.meta.url);
+            url.searchParams.set('post', post.post_id);
+            const link = document.createElement('a');
+            link.href = url;
+            link.textContent = post.filename;
+            if (post.mime.startsWith('image/')) {
+                const image = document.createElement('img');
+                image.src = url;
+                image.alt = post.filename;
+                image.loading = 'lazy';
+                link.prepend(image);
+            }
+            messageContainer.appendChild(link);
+        }
+        messageContainer.appendChild(timeOfMessage);
+        feedPanel.appendChild(messageContainer);
     }
 
     // These are some helper methods to make working with html and js easier since I know not all of us are super familiar, 

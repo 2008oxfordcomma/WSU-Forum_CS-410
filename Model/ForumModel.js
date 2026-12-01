@@ -15,6 +15,7 @@ export default class ForumModel extends ForumModelInterface {
     this.authError = null;
     this.authPending = false;
     this.posts = [];
+    this.gcMessages = [];
     
     // Quick links panel plain data, the view will decide how they look
     // Will pass a copy of this to the view so nothing outside of the model can change the links
@@ -110,7 +111,7 @@ export default class ForumModel extends ForumModelInterface {
       }
       return { ok: true, data: data };
     } catch (err) { 
-        console.error('request to ' + file + ' failed:', err);
+        console.error('request to ' + file + ' failed:' + err);
         return { ok: false, error: "couldn't reach the server, please try again" };
     }
   }
@@ -168,6 +169,11 @@ export default class ForumModel extends ForumModelInterface {
   async findPosts() {
     const result = await this.request('HomeFeed.php', 'POST');
     return result;
+  }
+
+  async getGroupMessages(groupId){
+    let queryResult = this.request("groupMessages.php", "POST", {groupId});
+    return queryResult;
   }
 
   addPost(body) {

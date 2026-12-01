@@ -25,7 +25,7 @@ $stmt->execute();
 # Assign groups to array
 $groups = [];
 foreach ($stmt->fetchAll() as $row) {
-    $groups = [
+    $groups[] = [
         'id' => (int) $row['group_id'],
         'name' => $row['group_name'],
         'memberCount' => (int) $row['member_count'],
@@ -33,5 +33,5 @@ foreach ($stmt->fetchAll() as $row) {
 }
 
 # Send json of groups array
-sendJson(['groups => $groups']);
+sendJson(['groups' => $groups]);
 ?>

@@ -215,12 +215,12 @@
   flex-shrink: 0;
 }
 
-/* CSS for the trending groups section */
+/* CSS for the popular groups section */
 .post-count h6 {
   color:gray;
 }
 
-.trending-group::before{
+.popular-group::before{
   content: "";
   width: 20px;
   height: 20px;
@@ -232,11 +232,11 @@
   vertical-align: middle;
 }
 
-.trending-group{
+.popular-group{
   display: flex;
   margin-top: 10px
 }
 
-.trending-group::nth-child(1){
+.popular-group::nth-child(1){
   order: 1;
 }

@@ -25,8 +25,8 @@ export default class GroupChatViewInterface {
           throw new Error('quickLinkIcon is not implemented');
      }
 
-     renderTrendingGroups(groups){
-          throw new Error('renderTrendingGroups is not implemented');
+     renderPopularGroups(groups){
+          throw new Error('renderPopularGroups is not implemented');
      }
 
      renderPosts(posts){

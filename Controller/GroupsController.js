@@ -34,9 +34,14 @@ class GroupsController extends GroupsControllerInterface {
             if (worked) this.view.clearCreateGroupForm();
         });
 
-        this.view.grid.addEventListener('click', (e) => { // since the cards keep getting redrawn we just look at the grid to check which join button was clicked
-            const button = e.target.closest('[data-join-group]');
-            if (button) this.model.joinGroup(Number(button.dataset.joinGroup));
+        this.view.grid.addEventListener('click', (e) => { // since the cards keep getting redrawn we just look at the grid to check what was clicked
+            const joinButton = e.target.closest('[data-join-group]');
+            const leaveButton = e.target.closest('[data-leave-group]');
+            const card = e.target.closest('[data-group-id]');
+            
+            if (joinButton) this.model.joinGroup(Number(joinButton.dataset.joinGroup));
+            else if (leaveButton) this.model.leaveGroup(Number(leaveButton.dataset.leaveGroup));
+            else if (card) this.view.goToGroupChat(card.dataset.groupId);
         });
 
         this.view.filters.addEventListener('click', (e) => {
@@ -45,13 +50,6 @@ class GroupsController extends GroupsControllerInterface {
         
         // i want the list to update after every letter so we have to trigger the search every time there is a change
         this.view.search.addEventListener('input', () => this.model.setGroupSearch(this.view.search.value));
-
-        this.view.grid.addEventListener("click", (e) => {
-            const button = e.target.closest('[data-joined]');
-            if (button) {
-                location.replace("./groupchat.html?groupId=" + button.classList[2]);
-            }
-        })
         
     }
 

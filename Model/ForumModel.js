@@ -245,4 +245,9 @@ export default class ForumModel extends ForumModelInterface {
     await this.request('joinGroup.php', 'POST', { groupId });
     this.loadGroups();
   }
+
+  async leaveGroup(groupId) {
+    await this.request('leaveGroup.php', 'POST', { groupId });
+    this.loadGroups();
+  }
 }

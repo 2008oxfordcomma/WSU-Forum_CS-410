@@ -74,6 +74,7 @@ export default class GroupsView extends GroupsViewInterface {
 
     groupCard(group) {
         const card = this.createElement('article', 'group-tile');
+        card.dataset.groupId = group.id;
         const banner = this.createElement('div', 'group-tile-banner');
         const icon = this.createElement('div', 'group-tile-icon');
         if (group.hasBanner) banner.style.backgroundImage = `url("${this.groupImageUrl(group.id, 'banner')}")`;
@@ -90,11 +91,9 @@ export default class GroupsView extends GroupsViewInterface {
 
         const button = this.createElement('button', 'join-group-btn', 'Join Group');
         if (group.joined) {
-            button.textContent = 'Access Chat';
-            button.disabled = false;
+            button.textContent = 'Leave';
             button.classList.add('joined');
-            button.classList.add(group.id);
-            button.dataset.joined = group.id;
+            button.dataset.leaveGroup = group.id;
         } else {
             button.dataset.joinGroup = group.id; // only buttons you can still click get this, the controller looks for it
         }
@@ -106,7 +105,7 @@ export default class GroupsView extends GroupsViewInterface {
     }
 
     renderStatus(model) {
-        // my server was taking a long time to load to I added some messages to see what was happening
+        // my server was taking a long time to load so I added some messages to see what was happening
         let message = null;
         if (!model.groupsLoaded) message = 'Loading groups';
         else if (model.getGroups().length === 0) message = 'No groups yet, please create one';
@@ -133,6 +132,7 @@ export default class GroupsView extends GroupsViewInterface {
     clearCreateGroupForm = () => this.createGroupForm.reset();
     
     goToHomePage = () => window.location.href = 'index.html';
+    goToGroupChat = (groupId) => window.location.href = 'groupchat.html?groupId=' + groupId;
     
     createElement(tag, className, text) {
         const element = document.createElement(tag);

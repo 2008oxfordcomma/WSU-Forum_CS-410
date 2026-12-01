@@ -45,6 +45,14 @@ class GroupsController extends GroupsControllerInterface {
         
         // i want the list to update after every letter so we have to trigger the search every time there is a change
         this.view.search.addEventListener('input', () => this.model.setGroupSearch(this.view.search.value));
+
+        this.view.grid.addEventListener("click", (e) => {
+            const button = e.target.closest('[data-joined]');
+            if (button) {
+                location.replace("./groupchat.html?groupId=" + button.classList[2]);
+            }
+        })
+        
     }
 
     render() {

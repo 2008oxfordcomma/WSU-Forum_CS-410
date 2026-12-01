@@ -129,7 +129,7 @@
     color: white;
 }
 
-.join-group-btn.joined {
+.join-group-btn.joined, .join-group-btn:hover {
     background: white;
     color: var(--text-primary);
     cursor: default;

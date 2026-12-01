@@ -90,9 +90,11 @@ export default class GroupsView extends GroupsViewInterface {
 
         const button = this.createElement('button', 'join-group-btn', 'Join Group');
         if (group.joined) {
-            button.textContent = 'Joined';
-            button.disabled = true;
+            button.textContent = 'Access Chat';
+            button.disabled = false;
             button.classList.add('joined');
+            button.classList.add(group.id);
+            button.dataset.joined = group.id;
         } else {
             button.dataset.joinGroup = group.id; // only buttons you can still click get this, the controller looks for it
         }

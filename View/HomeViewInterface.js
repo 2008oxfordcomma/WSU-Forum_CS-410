@@ -46,8 +46,8 @@ export default class HomeViewInterface {
         throw new Error('renderQuickLinks() is not implemented');
     }
 
-    renderTrendingGroups(groups) {
-        throw new Error('renderTrendingGroups() is not implemented');
+    renderPopularGroups(groups) {
+        throw new Error('renderPopularGroups() is not implemented');
     }
 
     getSimpleMessageText() {

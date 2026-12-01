@@ -207,7 +207,7 @@ export default class HomeView extends HomeViewInterface {
         // Case where no options available
         if (!groups || groups.length === 0) {
             panel.appendChild(this.createElement('p', 'panel-empty', 'No popular groups available.'));
-            return
+            return;
         }
 
          // Rendering the list

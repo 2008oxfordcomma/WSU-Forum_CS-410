@@ -14,6 +14,7 @@ class GroupChatController extends GroupChatControllerInterface {
         this.model.subscribe(() => this.render());
         this.render();
         this.model.checkSession();
+        this.retrieveGroupMessages();
         // this.view.renderGroupTypeOptions(this.model.getGroupTypes());
     }
 
@@ -35,6 +36,11 @@ class GroupChatController extends GroupChatControllerInterface {
         }
         //doesn't this violate MVC?
         this.view.render(this.model);
+    }
+
+    retrieveGroupMessages(){
+        let gpid = new URLSearchParams(window.location.search).get("groupId");
+        let messagesAsJson = this.model.getGroupMessages(gpid);
     }
 }
 

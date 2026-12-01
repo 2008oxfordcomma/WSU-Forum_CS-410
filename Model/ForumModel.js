@@ -52,7 +52,7 @@ export default class ForumModel extends ForumModelInterface {
 
     // Replace trendingGroups with popularGroups like discussed in meeting
     // Generate them from php instead of hardcoded 
-   this.popularGroups = [];
+    this.popularGroups = [];
   }
 
   // if I'm understanding Iyengar correctly, the model shouldn't need to know who is watching, 
@@ -186,7 +186,7 @@ export default class ForumModel extends ForumModelInterface {
   getMyGroups = () => this.groups.filter(group => group.joined).map(group => ({ ...group }));
 
   // Replace getTrendingGroups with getPopularGroups like discussed at meeting
-  getPopularGroups(){
+  getPopularGroups() {
     return this.popularGroups.map(group => ({...group}));
   }
 

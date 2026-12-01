@@ -1,9 +1,11 @@
 //Author: Alyssa Schmidt
+//Contributor: Ethan Larson
 //Date: 11/22/2026
+
 
 import HomeViewInterface from './HomeViewInterface.js'
 
-export default class GroupChatView extends HomeViewInterface {  
+export default class GroupChatView extends GroupChatViewInterface {  
     constructor(){
         super();
     }

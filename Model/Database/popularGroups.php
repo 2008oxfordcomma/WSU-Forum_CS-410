@@ -33,5 +33,5 @@ foreach ($stmt->fetchAll() as $row) {
 }
 
 # Send json of groups array
-sendJson(['groups => $groups'])
+sendJson(['groups => $groups']);
 ?>

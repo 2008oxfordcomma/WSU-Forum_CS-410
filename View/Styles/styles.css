@@ -50,13 +50,12 @@ button {
 }
 
 .nav-content {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); /* stole this from w3schools example */
   align-items: center;
-  justify-content: space-between;
   min-height: 64px;
   padding: 0.5rem 0;
   gap: 1rem;
-  flex-wrap: wrap;
 }
 
 .logo-section {
@@ -65,10 +64,8 @@ button {
 }
 
 .logo-box {
-  width: 40px;
-  height: 40px;
-  border: 2px solid var(--border-color);
-  background: #f3f4f6;
+  display: block;
+  height: 44px;
 }
 
 .nav-buttons {
@@ -84,6 +81,19 @@ button {
   color: white;
   font-size: 14px;
   font-weight: 500;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.nav-right .nav-greeting,
+.nav-right .login-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .nav-btn.active {

@@ -6,6 +6,7 @@
  #chatHeader {
   text-decoration: underline;
   font-size: 1.2rem;
+  overflow-wrap: anywhere;
 }
 
 .home-layout {
@@ -16,7 +17,27 @@
     gap: 1.5rem;
     max-width: 1280px;
 }
- 
+
+/* to really make the group chat view look different from the home view */
+.group-view #profile-panel,
+.group-view #quickLinksPanel,
+.group-view #popularGroupsPanel {
+    display: none;
+}
+
+/* AI Disclosure: I didn't know how to invert the display logic for the the home page and I used the answer given by Google Gemeni's AI Overview - Dre Harm 12/2/26 */
+.home-layout:not(.group-view) #groupMembersPanel {
+    display: none;
+}
+
+#groupMembersPanel .my-group-row {
+    align-items: center;
+}
+
+#groupMembersPanel .my-groups-label {
+    flex: 1;
+    margin-right: 0.5rem;
+}
 
 .home-left,
 .home-center,

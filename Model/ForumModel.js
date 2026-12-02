@@ -50,6 +50,7 @@ export default class ForumModel extends ForumModelInterface {
     // Replace trendingGroups with popularGroups like discussed in meeting
     // Generate them from php instead of hardcoded 
     this.popularGroups = [];
+    this.groupMembers = [];
   }
 
   // if I'm understanding Iyengar correctly, the model shouldn't need to know who is watching, 
@@ -213,6 +214,15 @@ export default class ForumModel extends ForumModelInterface {
     this.notify();
   }
 
+  getGroupMembers = () => this.groupMembers.map(member => ({...member}));
+
+  // pretty much the same thing as loadPopularGroups - Dre
+  async loadGroupMembers() {
+    const result = await this.request('groupMembers.php?groupId=' + this.getSelectedGroup().id, 'GET');
+    if (result.ok) this.groupMembers = result.data.members;
+    this.notify();
+  }
+
   getGroups = () => this.groups.map(group => ({ ...group }));
   
   getGroupTypes = () => this.groupTypes.slice();
@@ -242,6 +252,7 @@ export default class ForumModel extends ForumModelInterface {
     this.groupsLoaded = true;
     this.notify();
     if (this.currentUser) this.loadPopularGroups();
+    if (this.currentUser && this.getSelectedGroup()) this.loadGroupMembers();
   }
 
   async createGroup({ name, type, icon, banner }) {

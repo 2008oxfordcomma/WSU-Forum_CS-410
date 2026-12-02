@@ -46,6 +46,10 @@ export default class HomeViewInterface {
         throw new Error('renderQuickLinks() is not implemented');
     }
 
+    renderGroupMembers(members) {
+        throw new Error('renderGroupMembers() is not implemented');
+    }
+
     renderPopularGroups(groups) {
         throw new Error('renderPopularGroups() is not implemented');
     }

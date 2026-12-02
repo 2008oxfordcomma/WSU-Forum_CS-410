@@ -27,10 +27,6 @@ export default class ForumModel extends ForumModelInterface {
     ];
 
     this.profileOptions = [
-      {id: 'home', label: 'Home'},
-      {id: 'groups', label: 'My Groups'},
-      {id: 'messages', label: 'Messages'},
-      {id: 'saved-posts', label: 'Saved Posts'},
       {id: 'settings', label: 'Settings'}
     ]
 

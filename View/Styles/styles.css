@@ -272,17 +272,34 @@ button {
   padding: 0; 
 }
 
+/* took this style from WSU's website */
+.warrior-chat-title {
+  position: relative;
+  font-family: Poppins, sans-serif;
+  font-weight: 400;
+  padding: 0 1rem;
+  color: white;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
 .top-section {
   position: relative;
   flex: 1;
   min-height: 0;
   border-bottom: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+
+
 
 .bg-image {
   position: absolute;
   inset: 0;
-  background: #e5e7eb;
+  background: #e5e7eb url("images/winonaCampus.jpg") center / cover no-repeat;
 }
 
 .groups-section {

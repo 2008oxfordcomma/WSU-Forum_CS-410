@@ -20,10 +20,10 @@ export default class ForumModel extends ForumModelInterface {
     // Quick links panel plain data, the view will decide how they look
     // Will pass a copy of this to the view so nothing outside of the model can change the links
     this.quickLinks = [
-      {id: 'groups',        label: 'Find Groups',       icon: '👥', url: 'groups.html' },
-      {id: 'wsu-resources', label: 'Campus Resources',  icon: '📖', url: 'https://www.winona.edu/student-life/support/equity/student-resources/'},
-      {id: 'wsu-calendar',  label: 'Academic Calendar', icon: '📅', url: 'https://www.winona.edu/about/series/academic-calendar/'},
-      {id: 'wsu-web',       label: 'WSU Website',       icon: '🌐', url: 'https://www.winona.edu'}
+      {id: 'groups',        label: 'Find Groups',       icon: 'users', url: 'groups.html' },
+      {id: 'wsu-resources', label: 'Campus Resources',  icon: 'book-open', url: 'https://www.winona.edu/student-life/support/equity/student-resources/'},
+      {id: 'wsu-calendar',  label: 'Academic Calendar', icon: 'calendar', url: 'https://www.winona.edu/about/series/academic-calendar/'},
+      {id: 'wsu-web',       label: 'WSU Website',       icon: 'globe', url: 'https://www.winona.edu'}
     ];
 
     this.profileOptions = [

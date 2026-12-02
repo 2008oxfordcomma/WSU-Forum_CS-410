@@ -194,7 +194,7 @@ export default class HomeView extends HomeViewInterface {
 
     // Helper method to create an icon element
     quickLinkIcon(icon) {
-        const title = this.createElement('span', 'quick-link-icon', icon);
+        const title = this.createElement('span', 'quick-link-icon icon-' + icon);
         title.setAttribute('aria-hidden', 'true')
         return title;
     }

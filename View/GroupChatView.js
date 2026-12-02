@@ -8,7 +8,7 @@ import GroupChatViewInterface from './GroupChatViewInterface.js'
 export default class GroupChatView extends GroupChatViewInterface {  
     constructor(){
         super();
-        this.page = document.getElementsByTagName('body')[0];
+        this.page = document.getElementById('groupsChatPage');
         this.greeting = document.getElementById('greeting');
         this.majorLabel = document.getElementById('majorLabel');
         this.logoutBtn = document.getElementById('logoutBtn');

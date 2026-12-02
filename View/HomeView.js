@@ -12,6 +12,8 @@ export default class HomeView extends HomeViewInterface {
         this.popularGroupsPanel = document.getElementById('popularGroupsPanel');
         this.myGroupsPanel = document.getElementById('myGroupsPanel');
         this.chatHeader = document.getElementById('chatHeader');
+        this.page = document.getElementById('homePage');
+        this.groupMembersPanel = document.getElementById('groupMembersPanel');
     }
 
     render(model) {
@@ -21,6 +23,8 @@ export default class HomeView extends HomeViewInterface {
         this.renderPopularGroups(model.getPopularGroups());
         this.renderMyGroups(model.getMyGroups());
         this.renderChatHeader(model.getSelectedGroup());
+        this.renderGroupMembers(model.getGroupMembers());
+        this.page.classList.toggle('group-view', model.getSelectedGroup() !== null);
     }
 
     renderProfileSection(profileOptions) {
@@ -211,6 +215,27 @@ export default class HomeView extends HomeViewInterface {
         const title = this.createElement('span', 'quick-link-icon icon-' + icon);
         title.setAttribute('aria-hidden', 'true')
         return title;
+    }
+
+    // same idea as renderPopularGroups
+    renderGroupMembers(members) {
+        const panel = this.groupMembersPanel;
+        panel.replaceChildren();
+        panel.appendChild(this.panelTitle('Members'));
+
+        if (members.length === 0) {
+            panel.appendChild(this.createElement('p', 'panel-empty', 'no one else has joined yet.')); // in theory we should never see this since we have to be in a group to see the group
+            return;
+        }
+
+        const list = this.createElement('div', 'my-groups-list');
+        for (let i = 0; i < members.length; i++) {
+            const item = this.createElement('div', 'my-group-row');
+            item.appendChild(this.createElement('span', 'my-groups-label', members[i].name));
+            if (members[i].major) item.appendChild(this.createElement('span', 'member-count', members[i].major));
+            list.appendChild(item);
+        }
+        panel.appendChild(list);
     }
 
     renderPopularGroups(groups) {

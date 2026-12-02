@@ -38,9 +38,9 @@ class GroupChatController extends GroupChatControllerInterface {
         this.view.render(this.model);
     }
 
-    retrieveGroupMessages(){
+    async retrieveGroupMessages(){
         let gpid = new URLSearchParams(window.location.search).get("groupId");
-        let messagesAsJson = this.model.getGroupMessages(gpid);
+        let messagesAsJson = await this.model.getGroupMessages(gpid);
         console.log("messages =\n" + messagesAsJson);
     }
 }

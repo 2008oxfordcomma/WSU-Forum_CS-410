@@ -9,9 +9,11 @@
   --text-secondary: #4b5563;
   --input-border: #d1d5db;
   --link-color: #3b82f6;
-  --btn-primary: #1f2937;
-  --btn-hover: #36475f;
+  --btn-primary: var(--wsu-purple);
+  --btn-hover: #2e0564;
   --border-size: 1px;
+  --wsu-purple: #4B08A1;
+  --wsu-purple-light: #EDE5F7;
 }
 
 * {
@@ -21,7 +23,7 @@
 }
 
 body {
-  background: white;
+  background: var(--wsu-purple);
   color: var(--text-primary);
   font-family: BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   height: 100vh;
@@ -267,6 +269,7 @@ button {
 /* Note: I did use some of style tags from W3 Schools for the scroll bar component handling - Dre */
 
 .landing {
+  background: white;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -420,6 +423,7 @@ button {
 }
 
 #postFeed {
+  background: white;
   border: var(--border-size) solid var(--border-color);
   padding-left: 5px;
   padding-right: 5px;

@@ -132,7 +132,7 @@ export default class GroupsView extends GroupsViewInterface {
     clearCreateGroupForm = () => this.createGroupForm.reset();
     
     goToHomePage = () => window.location.href = 'index.html';
-    goToGroupChat = (groupId) => window.location.href = 'groupchat.html?groupId=' + groupId;
+    goToGroupChat = (groupId) => window.location.href = "./index.html?groupId=" + groupId;
     
     createElement(tag, className, text) {
         const element = document.createElement(tag);

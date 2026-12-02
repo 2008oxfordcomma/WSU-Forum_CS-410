@@ -61,6 +61,9 @@
             </section>
         </aside>
         <div class="home-center">
+            <section id="chatHeader">
+                <h1>All Posts</h1>
+            </section>
             <section id="postSimpleMessage" class="home-panel">
                 <form id="postForm">
                     <textarea name="message" rows="3" placeholder="What's on your mind?"></textarea>
@@ -70,9 +73,10 @@
                     <p id="postStatus"></p>
                 </form>
             </section>
-            <section id="feedHeader"></section>
-            <p id="feedStatus"></p>
             <section id="postFeed"></section>
+            <section id="feedHeader"></section>
+            <!-- WTF! for some reason if you remove the element below this commented line "<section id="postFeed"... it breaks the whole view... -->
+            <p id="feedStatus"></p>
         </div>
         <aside class="home-right">
             <section id="quickLinksPanel" class="home-panel"></section>

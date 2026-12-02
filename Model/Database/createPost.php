@@ -28,7 +28,7 @@ if ($attached) {
 }
 try {
     $pdo->beginTransaction();
-    $groupId = $pdo->query("SELECT MIN(group_id) FROM `groups` WHERE group_name = 'General'")->fetchColumn();
+    $groupId = isset($_POST['groupId']) ? (int) $_POST['groupId'] : $pdo->query("SELECT MIN(group_id) FROM `groups` WHERE group_name = 'General'")->fetchColumn();
     if (!$groupId) throw new RuntimeException('Dashboard group missing. Run posting.sql.');
     $stmt = $pdo->prepare('INSERT INTO posts(user_id, group_id, message, send_time) VALUES (?, ?, ?, CURRENT_TIMESTAMP)');
     $stmt->execute([$_SESSION['user_id'], $groupId, $message]);
@@ -37,7 +37,7 @@ try {
         $stmt = $pdo->prepare('INSERT INTO dashboard_post_attachments(post_id, filename, mime, contents) VALUES (?, ?, ?, ?)');
         $stmt->execute([$id, $filename, $mime, $bytes]);
     }
-    $stmt = $pdo->prepare('SELECT c.post_id, c.message, c.send_time, u.fname, u.lname, u.major FROM posts c JOIN users u ON u.user_id = c.user_id WHERE c.post_id = ?');
+    $stmt = $pdo->prepare('SELECT c.post_id, c.group_id, c.message, c.send_time, u.fname, u.lname, u.major FROM posts c JOIN users u ON u.user_id = c.user_id WHERE c.post_id = ?');
     $stmt->execute([$id]);
     $post = $stmt->fetch();
     $post['filename'] = $filename ?? null;

@@ -1,11 +1,13 @@
 /* Author: Dre Harm
+ * Contributor(s): Ethan Larson
  * Date: 11/8/26
 */
 
-:root {
-  --border-size: 1px;
+ #chatHeader {
+  text-decoration: underline;
+  font-size: 1.2rem;
 }
- 
+
 .home-layout {
     background: var(--wsu-purple-light);
     display: grid;
@@ -15,6 +17,7 @@
     max-width: 1280px;
 }
  
+
 .home-left,
 .home-center,
 .home-right {
@@ -33,6 +36,7 @@
 .home-right>*,
 #postSimpleMessage,
 #feedHeader {
+    margin-top: 0;
     flex: none;
 }
 

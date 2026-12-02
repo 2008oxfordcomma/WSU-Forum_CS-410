@@ -159,14 +159,19 @@ export default class ForumModel extends ForumModelInterface {
     this.loadGroups();
   }
 
+  getSelectedGroup() {
+    let groupId = new URLSearchParams(window.location.search).get('groupId');
+    for (let i = 0; i < this.groups.length; i++) {
+      if (String(this.groups[i].id) === groupId) {
+        return this.groups[i];
+      }
+    }
+    return null;
+  }
+
   async findPosts() {
     const result = await this.request('HomeFeed.php', 'POST');
     return result;
-  }
-
-  async getGroupMessages(groupId){
-    let queryResult = this.request("groupMessages.php", "POST", {groupId});
-    return queryResult;
   }
 
   addPost(body) {
@@ -174,7 +179,16 @@ export default class ForumModel extends ForumModelInterface {
   }
 
   getPosts(){
-    return this.posts;
+    let selectedGroup = this.getSelectedGroup();
+    if (selectedGroup === null) return this.posts;
+
+    let selectedPosts = [];
+    for (let i = 0; i < this.posts.length; i++) {
+      if (String(this.posts[i].group_id) === String(selectedGroup.id)) {
+        selectedPosts.push(this.posts[i]);
+      }
+    }
+    return selectedPosts;
   }
 
   // Gives the view a copy of the quick links, so nothing outside the model can change the list

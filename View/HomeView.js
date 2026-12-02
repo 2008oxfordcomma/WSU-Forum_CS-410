@@ -11,6 +11,7 @@ export default class HomeView extends HomeViewInterface {
         this.profilePanel = document.getElementById('profile-panel');
         this.popularGroupsPanel = document.getElementById('popularGroupsPanel');
         this.myGroupsPanel = document.getElementById('myGroupsPanel');
+        this.chatHeader = document.getElementById('chatHeader');
     }
 
     render(model) {
@@ -19,6 +20,7 @@ export default class HomeView extends HomeViewInterface {
         this.renderProfileSection(model.getProfileOptions());
         this.renderPopularGroups(model.getPopularGroups());
         this.renderMyGroups(model.getMyGroups());
+        this.renderChatHeader(model.getSelectedGroup());
     }
 
     renderProfileSection(profileOptions) {
@@ -34,6 +36,7 @@ export default class HomeView extends HomeViewInterface {
             return
         }
 
+        
         // Rendering the list
         const list = this.createElement('div', 'profile-options');
         for (let i = 0; i < profileOptions.length; i++) {
@@ -50,6 +53,17 @@ export default class HomeView extends HomeViewInterface {
     // the name is kind of self explanatory but 
     renderSideNavBar(item, activeId) {
 
+    }
+
+    renderChatHeader(selectedGroup){
+        const panel = this.chatHeader;
+        panel.replaceChildren();
+        if(selectedGroup == null || selectedGroup == undefined || selectedGroup == ""){
+            panel.appendChild(this.createElement("h1", "chat-header", "All Posts"));
+        }
+        else{
+            panel.appendChild(this.createElement("h1", "chat-header", selectedGroup.name + " Group"));
+        }
     }
 
     // My Groups panel in the left column
@@ -73,7 +87,7 @@ export default class HomeView extends HomeViewInterface {
 
             // Assemble the actual list elements
             const link = this.createElement('a', 'my-groups-label', groups[i].name);
-            link.href = 'groupchat.html?groupId=' + groups[i].id;
+            link.href = 'index.html?groupId=' + groups[i].id;
             item.appendChild(link);
             list.appendChild(item);
         }

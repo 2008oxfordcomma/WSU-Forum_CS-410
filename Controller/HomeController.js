@@ -97,6 +97,8 @@ export default class HomeController extends HomeControllerInterface {
         if (this.form.querySelector('button').disabled || !this.form.reportValidity()) return;
         const generation = this.generation;
         const data = new FormData(this.form);
+        const groupId = new URLSearchParams(window.location.search).get('groupId');
+        if (groupId) data.append('groupId', groupId);
         this.busy = true;
         this.updateComposer();
         this.status.textContent = 'Posting…';

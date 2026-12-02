@@ -3,6 +3,10 @@
  * Date: 11/24/26
  */
  
+:root {
+  --border-size: 1px;
+}
+
 .groups-page {
     display: flex;
     flex-direction: column;
@@ -35,7 +39,7 @@
  
 .groups-search {
     padding: 0.6rem;
-    border: 2px solid var(--input-border);
+    border: var(--border-size) solid var(--input-border);
     font-size: 14px;
 }
  
@@ -47,7 +51,7 @@
  
 .filter-button {
     padding: 0.35rem 1rem;
-    border: 2px solid var(--border-color);
+    border: var(--border-size) solid var(--border-color);
     background: white;
 }
  
@@ -68,7 +72,7 @@
 }
  
 .group-tile {
-    border: 2px solid var(--border-color);
+    border: var(--border-size) solid var(--border-color);
     display: flex;
     flex-direction: column;
 }
@@ -88,7 +92,7 @@
     width: 56px;
     height: 56px;
     margin: -30px 0 0 1rem;
-    border: 2px solid var(--border-color);
+    border: var(--border-size) solid var(--border-color);
     background: #f3f4f6;
 }
 
@@ -124,13 +128,13 @@
  
 .group-tile-type {
     padding: 0.2rem 0.6rem;
-    border: 2px solid var(--border-color);
+    border: var(--border-size) solid var(--border-color);
     font-size: 12px;
 }
  
 .join-group-btn, .join-group-btn.joined {
     padding: 0.4rem 0.9rem;
-    border: 2px solid var(--border-color);
+    border: var(--border-size) solid var(--border-color);
     background: var(--btn-primary);
     color: white;
 }
@@ -138,13 +142,13 @@
 .join-group-btn:hover, .join-group-btn.joined:hover {
     cursor: pointer;
     background: var(--btn-hover);
-    border: 2px solid var(--border-color);
+    border: var(--border-size) solid var(--border-color);
     color: white;
 }
 
 .form-group select {
     width: 100%;
     padding: 0.5rem;
-    border: 2px solid var(--input-border);
+    border: var(--border-size) solid var(--input-border);
     font-size: 14px;
 }

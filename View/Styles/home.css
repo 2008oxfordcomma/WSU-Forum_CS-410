@@ -1,6 +1,10 @@
 /* Author: Dre Harm
  * Date: 11/8/26
 */
+
+:root {
+  --border-size: 1px;
+}
  
 .home-layout {
     display: grid;
@@ -30,6 +34,11 @@
 #feedHeader {
     flex: none;
 }
+
+#feedHeader:empty,
+#feedStatus:empty {
+    display: none;
+}
  
 #postFeed {
     flex: 1;
@@ -39,7 +48,7 @@
 }
  
 .home-panel {
-    border: 2px solid var(--border-color);
+    border: var(--border-size) solid var(--border-color);
     background: white;
     padding: 1.25rem;
 }

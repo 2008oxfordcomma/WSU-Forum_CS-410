@@ -144,10 +144,8 @@ button {
 }
 
 .modal-logo {
-  width: 48px;
-  height: 48px;
-  border: 2px solid var(--border-color);
-  background: #f3f4f6;
+  display: block;
+  height: 64px;
   margin: 0 auto 1rem;
 }
 

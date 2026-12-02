@@ -72,7 +72,9 @@ export default class HomeView extends HomeViewInterface {
             const item = this.createElement('div', 'my-group-row');
 
             // Assemble the actual list elements
-            item.appendChild(this.createElement('span', 'my-groups-label', groups[i].name));
+            const link = this.createElement('a', 'my-groups-label', groups[i].name);
+            link.href = 'groupchat.html?groupId=' + groups[i].id;
+            item.appendChild(link);
             list.appendChild(item);
         }
         list.appendChild(this.createElement('h5', 'view-all', 'View All →'));

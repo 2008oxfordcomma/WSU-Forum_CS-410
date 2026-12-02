@@ -113,7 +113,7 @@ export default class ForumModel extends ForumModelInterface {
     this.currentUser = result.ok ? result.data.user : null;
     this.sessionChecked = true;
     this.notify();
-    if (this.currentUser) this.loadGroups();
+    this.loadGroups();
   }
   
   async login({email, password}) {
@@ -156,6 +156,7 @@ export default class ForumModel extends ForumModelInterface {
     this.groups = [];
     this.groupsLoaded = false;
     this.notify();
+    this.loadGroups();
   }
 
   async findPosts() {
@@ -226,7 +227,7 @@ export default class ForumModel extends ForumModelInterface {
     if (result.ok) this.groups = result.data.groups;
     this.groupsLoaded = true;
     this.notify();
-    this.loadPopularGroups();
+    if (this.currentUser) this.loadPopularGroups();
   }
 
   async createGroup({ name, type, icon, banner }) {

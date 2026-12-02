@@ -3,9 +3,6 @@
 // Date: 11/26/26
 // Note: To give credit where it's due, I used Benjamin's attachment.php logic here
 require __DIR__ . '/api.php';
-startSession();
-if (empty($_SESSION['user_id'])) sendError('Please log in', 401);
-session_write_close();
 
 $stmt = $pdo->prepare('SELECT mime, contents FROM group_images WHERE group_id = ? AND kind = ?');
 $stmt->execute([(int) ($_GET['group'] ?? 0), $_GET['kind'] ?? '']);

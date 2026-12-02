@@ -21,6 +21,7 @@ export default class ForumView extends ForumViewInterface {
     this.signupSubmit = document.getElementById('signupSubmit');
     this.navBtns = document.querySelectorAll('.nav-btn[data-page]');
     this.guestPage = document.getElementById('guestPage');
+    this.groupScroller = document.getElementById('groupScroller');
     this.homePage = document.getElementById('homePage');
     this.greeting = document.getElementById('greeting');
     this.majorLabel = document.getElementById('majorLabel');
@@ -46,6 +47,7 @@ export default class ForumView extends ForumViewInterface {
     this.greeting.textContent = loggedIn ? 'Hello ' + model.currentUser.firstName + '!': '';
     this.majorLabel.textContent = loggedIn ? model.currentUser.major : '';
     this.majorLabel.hidden = !this.majorLabel.textContent; // older accounts don't have a major
+    if (!loggedIn) this.renderGuestGroups(model.getGroups());
 
     this.showError(this.loginError, model.activeModal === 'login' ? model.authError : null);
     this.showError(this.signupError, model.activeModal === 'signup' ? model.authError : null);
@@ -54,6 +56,30 @@ export default class ForumView extends ForumViewInterface {
     this.loginSubmit.disabled = model.authPending;
     this.signupSubmit.disabled = model.authPending;
   }
+
+  // most of this is pulled from the groups page but it just doesn't have the join button
+  renderGuestGroups(groups) {
+    const cards = [];
+    for (let i = 0; i < groups.length; i++) {
+      const group = groups[i];
+      const card = this.createElement('article', 'group-tile');
+      const banner = this.createElement('div', 'group-tile-banner');
+      const icon = this.createElement('div', 'group-tile-icon');
+      if (group.hasBanner) banner.style.backgroundImage = `url("${this.groupImageUrl(group.id, 'banner')}")`;
+      if (group.hasIcon) icon.style.backgroundImage = `url("${this.groupImageUrl(group.id, 'icon')}")`;
+
+      const body = this.createElement('div', 'group-tile-body');
+      body.appendChild(this.createElement('h3', 'group-tile-name', group.name));
+      body.appendChild(this.createElement('p', 'group-tile-members', group.memberCount + (group.memberCount === 1 ? ' member' : ' members')));
+
+      card.append(banner, icon, body);
+      cards.push(card);
+    }
+    this.groupScroller.replaceChildren(...cards);
+  }
+
+  // same thing from the GroupsView
+  groupImageUrl = (groupId, kind) => new URL(`../Model/Database/groupImage.php?group=${groupId}&kind=${kind}`, import.meta.url);
 
   renderMajorOptions(majors) {
     for (let i = 0; i < majors.length; i++) {
@@ -94,5 +120,13 @@ export default class ForumView extends ForumViewInterface {
 
   clearSignupForm() {
     this.signupForm.reset();
+  }
+
+  // adding in the helper method we've been using
+  createElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined && text !== null) element.textContent = text;
+    return element;
   }
 }

@@ -5,6 +5,6 @@
     
     startSession();
 
-    $userId = requireLogin();
+    $userId = $_SESSION['user_id'] ?? 0;
     sendJson(['groups' => fetchGroups($pdo, $userId)]);
 ?>

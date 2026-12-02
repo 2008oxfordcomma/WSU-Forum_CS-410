@@ -9,4 +9,8 @@ export default class GroupChatControllerInterface {
     render() {
         throw new Error('render() is not implemented');
     }
+
+    retrieveGroupMessages(){
+        throw new Error("retrieveGroupMessages() is not implemented");
+    }
 }

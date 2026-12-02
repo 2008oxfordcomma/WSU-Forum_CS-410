@@ -9,7 +9,7 @@ export default class HomeView extends HomeViewInterface {
         super();
         this.quickLinksPanel = document.getElementById('quickLinksPanel');
         this.profilePanel = document.getElementById('profile-panel');
-        this.trendingGroupsPanel = document.getElementById('trendingGroupsPanel');
+        this.popularGroupsPanel = document.getElementById('popularGroupsPanel');
         this.myGroupsPanel = document.getElementById('myGroupsPanel');
     }
 
@@ -17,7 +17,7 @@ export default class HomeView extends HomeViewInterface {
         this.renderQuickLinks(model.getQuickLinks());
         this.renderPosts(model.getPosts());
         this.renderProfileSection(model.getProfileOptions());
-        this.renderTrendingGroups(model.getTrendingGroups());
+        this.renderPopularGroups(model.getPopularGroups());
         this.renderMyGroups(model.getMyGroups());
     }
 
@@ -197,28 +197,29 @@ export default class HomeView extends HomeViewInterface {
         return title;
     }
 
-    renderTrendingGroups(groups) {
-        const panel = this.trendingGroupsPanel;
+    renderPopularGroups(groups) {
+        const panel = this.popularGroupsPanel;
         
         // Clear out old contents so re-rendering doesn't cause any weird bugs
         panel.replaceChildren(); 
-        panel.appendChild(this.panelTitle('Trending Groups'));
+        panel.appendChild(this.panelTitle('Popular Groups'));
 
         // Case where no options available
         if (!groups || groups.length === 0) {
-            panel.appendChild(this.createElement('p', 'panel-empty', 'No trending groups available.'));
-            return
+            panel.appendChild(this.createElement('p', 'panel-empty', 'No popular groups available.'));
+            return;
         }
 
          // Rendering the list
-        const list = this.createElement('div', 'trending-groups-list');
+        const list = this.createElement('div', 'popular-groups-list');
         for (let i = 0; i < groups.length; i++) {
-            const item = this.createElement('div', 'trending-group');
+            const item = this.createElement('div', 'popular-group');
 
             // Assemble the actual list elements
-            item.appendChild(this.createElement('span', 'trending-group-label', groups[i].name));
+            item.appendChild(this.createElement('span', 'popular-group-label', groups[i].name));
+            const n = groups[i].memberCount;
+            item.appendChild(this.createElement('span', 'member-count', n + (n === 1 ? ' member' : ' members')));
             list.appendChild(item);
-            list.appendChild(this.createElement('h6', 'post-count', groups[i].posts + ' posts'));
         }
         // Place finished list into panel
         panel.appendChild(list);

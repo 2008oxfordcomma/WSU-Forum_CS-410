@@ -51,13 +51,9 @@ export default class ForumModel extends ForumModelInterface {
     this.groupFilter = 'All';
     this.groupSearch = '';
 
-   this.trendingGroups = [
-    {name: 'Trending Group', posts: '0'},
-    {name: 'Trending Group', posts: '0'},
-    {name: 'Trending Group', posts: '0'},
-    {name: 'Trending Group', posts: '0'},
-    {name: 'Trending Group', posts: '0'},
-   ]
+    // Replace trendingGroups with popularGroups like discussed in meeting
+    // Generate them from php instead of hardcoded 
+    this.popularGroups = [];
   }
 
   // if I'm understanding Iyengar correctly, the model shouldn't need to know who is watching, 
@@ -195,8 +191,15 @@ export default class ForumModel extends ForumModelInterface {
 
   getMyGroups = () => this.groups.filter(group => group.joined).map(group => ({ ...group }));
 
-  getTrendingGroups(){
-    return this.trendingGroups.slice();
+  // Replace getTrendingGroups with getPopularGroups like discussed at meeting
+  getPopularGroups() {
+    return this.popularGroups.map(group => ({...group}));
+  }
+
+  async loadPopularGroups() {
+    const result = await this.request('popularGroups.php', 'GET');
+    if (result.ok) this.popularGroups = result.data.groups;
+    this.notify();
   }
 
   getGroups = () => this.groups.map(group => ({ ...group }));
@@ -227,6 +230,7 @@ export default class ForumModel extends ForumModelInterface {
     if (result.ok) this.groups = result.data.groups;
     this.groupsLoaded = true;
     this.notify();
+    this.loadPopularGroups();
   }
 
   async createGroup({ name, type, icon, banner }) {

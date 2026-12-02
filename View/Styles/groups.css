@@ -8,6 +8,7 @@
 }
 
 .groups-page {
+    background: var(--wsu-purple-light);
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -72,6 +73,7 @@
 }
  
 .group-tile {
+    background: white;
     border: var(--border-size) solid var(--border-color);
     display: flex;
     flex-direction: column;
@@ -79,7 +81,8 @@
 
 .group-tile:hover {
     cursor: pointer;
-    box-shadow: 0 0 0 1px var(--border-color);
+    outline: 1px solid var(--border-color);
+    outline-offset: -2px;
 }
  
 .group-tile-banner {
